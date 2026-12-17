@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, type ButtonHTMLAttributes, type MouseEvent, type ReactNode } from "react";
 
 export type ButtonVariant = "primary" | "secondary";
@@ -27,6 +28,12 @@ export interface ButtonProps
    * і зв'язується з нею через `aria-describedby`.
    */
   disabledReason?: string;
+  /**
+   * Адреса переходу. Якщо задана, кнопка стає посиланням (`<a>`) з тим самим виглядом:
+   * для переходу на сторінку чи до розділу. Без `href` — звичайна `<button>` для дії.
+   * Вимкнена кнопка (`disabled`) завжди лишається `<button>`, навіть з `href`.
+   */
+  href?: string;
 }
 
 const base =
@@ -60,6 +67,7 @@ export function Button({
   size = "md",
   disabled = false,
   disabledReason,
+  href,
   type = "button",
   className,
   onClick,
@@ -88,6 +96,20 @@ export function Button({
   ]
     .filter(Boolean)
     .join(" ");
+
+  if (href && !disabled) {
+    return (
+      <Link
+        href={href}
+        id={rest.id}
+        aria-label={rest["aria-label"]}
+        aria-describedby={describedBy}
+        className={classes}
+      >
+        {children}
+      </Link>
+    );
+  }
 
   const button = (
     <button

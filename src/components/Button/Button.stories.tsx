@@ -13,6 +13,7 @@ const description = `
 | \`size\` | \`md\` \\| \`lg\` | \`md\` | Розмір |
 | \`disabled\` | так / ні | ні | Вимикає кнопку, але лишає її у фокусі |
 | \`disabledReason\` | текст | — | Пояснення під вимкненою кнопкою |
+| \`href\` | адреса | — | Якщо задано, кнопка стає посиланням з тим самим виглядом |
 
 Решта атрибутів кнопки (\`onClick\`, \`type\`, \`aria-label\` тощо) передаються як є. \`type\` за замовчуванням \`button\`.
 
@@ -21,7 +22,8 @@ const description = `
 - **primary** — основна дія. Заливка \`accent\`, текст \`on-accent\` (контраст 4,87:1). Під курсором заливка \`accent-hover\` (6,17:1).
 - **secondary** — другорядна дія. Без заливки, межа \`ink-muted\` (на \`canvas\` 8,32:1, на \`surface\` 6,56:1), текст \`ink\`. Під курсором заливка \`surface\`.
 - **focus** — тільки з клавіатури (Tab): контур \`ink\` з відступом від кнопки (на \`canvas\` 15,26:1, на \`surface\` 12,04:1).
-- **disabled** — через \`aria-disabled\`, а не атрибут \`disabled\`: кнопка лишається у фокусі, клік нічого не робить. Заливка \`surface\` (лише в primary), межа \`line\`, текст \`ink-muted\`. Якщо передано \`disabledReason\`, під кнопкою з'являється пояснення (\`text-caption\`, \`ink-muted\`), зв'язане з кнопкою через \`aria-describedby\`.
+- **посилання** — з \`href\` кнопка рендериться як \`<a>\` (посилання Next.js) з тим самим виглядом, станами hover і focus. Для переходу на сторінку чи до розділу.
+- **disabled** — через \`aria-disabled\`, а не атрибут \`disabled\`: кнопка лишається у фокусі, клік нічого не робить. Заливка \`surface\` (лише в primary), межа \`line\`, текст \`ink-muted\`. Якщо передано \`disabledReason\`, під кнопкою з'являється пояснення (\`text-caption\`, \`ink-muted\`), зв'язане з кнопкою через \`aria-describedby\`. Вимкнена кнопка з \`href\` лишається \`<button>\` і нікуди не веде.
 - **md** — текст \`text-body\`, відступи 6 по боках і 2 зверху й знизу (кроки системи).
 - **lg** — текст \`text-lead\`, відступи 8 по боках і 4 зверху й знизу.
 
@@ -37,7 +39,8 @@ const description = `
 
 ### Коли не використовувати
 
-- Для переходу на іншу сторінку чи до розділу краще посилання: ця кнопка — елемент \`<button>\`, у неї немає \`href\`.
+- Не став \`href\` кнопці, яка запускає дію (надіслати форму, відкрити меню): для дії — \`<button>\` без \`href\`. І навпаки: для переходу передавай \`href\`, а не \`onClick\` з переходом.
+- Для посилань усередині тексту — звичайне посилання, а не кнопка.
 - Не вимикай кнопку без пояснення: передавай \`disabledReason\`, щоб людина розуміла, що зробити.
 
 ### Як брати в код
@@ -48,6 +51,7 @@ import { Button } from "@/components/Button/Button";
 <Button variant="primary" size="lg">Обговорити проєкт</Button>
 <Button variant="secondary">Дивитися роботи</Button>
 <Button disabled disabledReason="Заповніть усі поля форми">Надіслати</Button>
+<Button href="#works" variant="secondary">Дивитися роботи</Button>
 \`\`\`
 `;
 
@@ -63,6 +67,7 @@ const meta = {
     size: { control: "select", options: ["md", "lg"] },
     disabled: { control: "boolean" },
     disabledReason: { control: "text" },
+    href: { control: "text" },
     children: { control: "text" },
   },
   args: {

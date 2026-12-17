@@ -25,6 +25,11 @@ export interface NavigationProps {
   activeHref?: string;
   /** Назва меню для програм читання екрана. */
   label?: string;
+  /**
+   * Від якого краю відкривається список на вузькому екрані: `start` — від лівого краю кнопки,
+   * `end` — від правого (коли меню стоїть праворуч у шапці).
+   */
+  menuAlign?: "start" | "end";
 }
 
 const linkBase =
@@ -43,6 +48,7 @@ export function Navigation({
   items = defaultNavItems,
   activeHref,
   label = "Головне меню",
+  menuAlign = "start",
 }: NavigationProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLElement>(null);
@@ -117,7 +123,10 @@ export function Navigation({
         <div
           id={panelId}
           hidden={!open}
-          className="absolute left-0 top-full z-10 mt-2 rounded-card border border-line bg-surface px-6 py-4"
+          className={[
+            "absolute top-full z-10 mt-2 rounded-card border border-line bg-surface px-6 py-4",
+            menuAlign === "end" ? "right-0" : "left-0",
+          ].join(" ")}
         >
           {renderItems("flex flex-col gap-2")}
         </div>
