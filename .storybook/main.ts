@@ -10,7 +10,12 @@ export default defineMain({
     "@storybook/addon-a11y",
     "@storybook/addon-docs"
   ],
-  "framework": "@storybook/nextjs-vite",
+  "framework": {
+    name: "@storybook/nextjs-vite",
+    // Окремий vite.config лише з publicDir: false. Без нього збірка в public/storybook
+    // копіює теку public у власну підтеку й падає з ERR_FS_CP_EINVAL.
+    options: { builder: { viteConfigPath: ".storybook/vite.config.mts" } },
+  },
   viteFinal: async (config) => {
     config.plugins = [...(config.plugins ?? []), tailwindcss()];
     return config;

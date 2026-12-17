@@ -7,7 +7,7 @@
 - Next.js (App Router)
 - TypeScript
 - Tailwind CSS v4, головний файл стилів: `src/app/globals.css`
-- Storybook (`@storybook/nextjs-vite`, аддони docs і a11y): `npm run storybook`, http://localhost:6006
+- Storybook (`@storybook/nextjs-vite`, аддони docs і a11y): `npm run storybook`, http://localhost:6006. Публікується разом із сайтом за адресою `/storybook`: `npm run build` спершу збирає Storybook у `public/storybook` (тека в `.gitignore`), потім сайт; `next.config.ts` переадресовує `/storybook` на `/storybook/index.html`. Теку `public` для Storybook вимкнено в `.storybook/vite.config.mts` (`publicDir: false`), інакше збірка падає з `ERR_FS_CP_EINVAL`.
 - Шрифти: `src/app/fonts.ts` (Roboto, латиниця й кирилиця), підключено в layout і в `.storybook/preview.tsx`
 - Хостинг: Vercel, проєкт `portfolio-demo`, підключений до GitHub-репозиторію `malenka-blip/portfolio-demo`
 
