@@ -39,6 +39,7 @@ Storybook показує токени й компоненти дизайн-си�
    Потрібен Node.js 20 або новіший. Фреймворк вийде `@storybook/nextjs-vite`. У Claude Code діалогу ініціалізації немає, тому всі прапорці передаються одразу. НЕ використовуй прапорець `--yes`: він вмикає всі можливості, включно з тестами. Скажи студенту, що саме додалося.
 2. Одразу після ініціалізації:
    - у `.storybook/main` прибери `staticDirs: ['../public']`, якщо він там є. Storybook збирається в `public/storybook`, і з цим рядком збірка падає з помилкою `ERR_FS_CP_EINVAL`;
+   - цього мало: під час збірки Storybook сам додає теку `publicDir` з налаштувань Vite (за замовчуванням `public`) і так само падає з `ERR_FS_CP_EINVAL` (`cannot copy .\public to a subdirectory of self`). Порожній `staticDirs: []` не допомагає. Створи `.storybook/vite.config.mts` (саме `.mts`, інакше Vite попереджає про ESM у CommonJS) з `export default defineConfig({ publicDir: false })` і вкажи його у фреймворку: `framework: { name: '@storybook/nextjs-vite', options: { builder: { viteConfigPath: '.storybook/vite.config.mts' } } }`;
    - у `package.json` зафіксуй версію `vite` конкретним числом замість `"latest"`;
    - видали приклади історій, які створила ініціалізація (Button, Header, Page, теку `stories` з ними): вони не належать проєкту.
 3. **Tailwind у Storybook.** Next.js підключає Tailwind через свій збирач, а Storybook працює на Vite і цих стилів не бачить: без цього кроку компоненти в історіях без стилів. Встанови `npm i -D @tailwindcss/vite` і в `.storybook/main` додай плагін:
@@ -103,7 +104,7 @@ Hover і focus. За замовчуванням показуй їх справж
 
 ## Картинки в компонентах
 
-- Картинки компонентів (обкладинка картки тощо) лежать у теці `assets` (наприклад, `src/assets/`) і **імпортуються** в код: `import cover from "@/assets/cover.jpg"`. Файли з `public/` у Storybook не видно, бо `staticDirs` прибрано.
+- Картинки компонентів (обкладинка картки тощо) лежать у теці `assets` (наприклад, `src/assets/`) і **імпортуються** в код: `import cover from "@/assets/cover.jpg"`. Файли з `public/` у Storybook не видно, бо `staticDirs` прибрано, а `publicDir` вимкнено.
 - Картинки з Figma завантажуй у `assets` одразу: посилання, які віддає конектор Figma, живуть кілька днів. Перевір справжній формат файлу: файл із розширенням `.png` буває JPEG. Розширення має відповідати формату.
 - Розміри картинок задавай токенами пропорцій (`aspect-cover`), а не висотою в квадратних дужках.
 
@@ -137,10 +138,16 @@ Hover і focus. За замовчуванням показуй їх справж
 
 Роби це тільки на прохання студента.
 
-1. Storybook збирається в `public/storybook`: `storybook build -o public/storybook`, команда лежить у скрипті `package.json`. Тоді Next.js віддає його за адресою сайту з `/storybook/`.
+1. Storybook збирається в `public/storybook`: `storybook build -o public/storybook`, команда лежить у скрипті `package.json`. Next.js сам не віддає `index.html` з теки: без переадресації `/storybook` дає 404, а `/storybook/` переадресовується на `/storybook`. Додай у `next.config` переадресацію (не rewrite: з адреси без `/index.html` Storybook шукає свої файли в корені сайту):
+
+   ```ts
+   async redirects() {
+     return [{ source: "/storybook", destination: "/storybook/index.html", permanent: false }];
+   },
+   ```
 2. Збірка Storybook має йти раніше за збірку сайту. Приклад скрипта `build`: `storybook build -o public/storybook && next build`. Скажи студенту, що саме ти змінив.
 3. Тека `public/storybook` — результат збірки, вручну її не редагуй. Обов'язково додай `public/storybook` у `.gitignore`. Без цього збудований Storybook потрапляє в автоскан файлів Tailwind v4: зʼявляються зайві утиліти, збірка сповільнюється, а в Git потрапляють величезні зміни. Vercel збирає цю теку сам під час деплою.
-4. Збери проєкт локально (`npm run build`) і перевір, що файл `public/storybook/index.html` існує. Окремої гілки для цього не створюй.
+4. Збери проєкт локально (`npm run build`) і перевір, що файл `public/storybook/index.html` існує. Потім запусти зібраний сайт (`npx next start -p 3001`) і перевір, що `/storybook` веде на `/storybook/index.html` і Storybook відкривається зі стилями. На Windows після зупинки команди сервер `next start` іноді лишається працювати: перевір порт і зупини саме цей процес. Окремої гілки для цього не створюй.
 5. Превʼю, публікація, пуш і перевірка деплою — робота скіла `vercel`. Сам нічого не пушиш і не деплоїш.
 
 ## Як перевірити результат
