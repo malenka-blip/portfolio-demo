@@ -7,7 +7,20 @@
       "Bash(vercel deploy --target production *)",
       "Bash(vercel promote *)",
       "Bash(vercel rollback *)",
-      "Bash(git push *)"
+      "Bash(git push *)",
+      "Bash(git push)",
+      "Bash(npx vercel --prod *)",
+      "Bash(npx vercel deploy --prod *)",
+      "Bash(npx vercel deploy --target=production *)",
+      "Bash(npx vercel deploy --target production *)",
+      "Bash(npx vercel promote *)",
+      "Bash(npx vercel rollback *)",
+      "Bash(npx --yes vercel --prod *)",
+      "Bash(npx --yes vercel deploy --prod *)",
+      "Bash(npx --yes vercel deploy --target=production *)",
+      "Bash(npx --yes vercel deploy --target production *)",
+      "Bash(npx --yes vercel promote *)",
+      "Bash(npx --yes vercel rollback *)"
     ],
     "deny": [
       "Read(./.env*)"
