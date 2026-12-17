@@ -19,7 +19,16 @@
 
 ## Токени
 
-Заповнимо далі. Чернетка значень: [docs/Токени — чернетка.md](docs/Токени%20—%20чернетка.md).
+Єдине джерело значень — блок `@theme` у `src/app/globals.css`. Огляд: Storybook, сторінка Foundations/Tokens (`src/design-system/Tokens.mdx`). Стандартні палітра, шрифти, розміри тексту, радіуси й пропорції Tailwind скинуті.
+
+- Кольори: `canvas`, `surface`, `line`, `accent`, `accent-hover`, `on-accent`, `ink`, `ink-muted`, `danger`.
+- Шрифт: `font-sans` (Roboto).
+- Текст: `text-caption`, `text-body`, `text-lead`, `text-heading`, `text-display` (з висотою рядка, трекінгом і жирністю).
+- Радіуси: `rounded-control`, `rounded-card` (обидва прямі).
+- Пропорції: `aspect-cover`, `aspect-portrait`, `aspect-collage`.
+- Відступи: тільки кроки 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px).
+
+Ще не вирішено: відступ 48px, відстань між секціями (96), ширина контенту (1376), мобільні розміри `lead` і `display`, тінь шапки.
 
 ## Компоненти
 

@@ -1,0 +1,77 @@
+import { Meta, ColorPalette, ColorItem, Typeset } from '@storybook/addon-docs/blocks';
+
+<Meta title="Foundations/Tokens" />
+
+# Токени
+
+Усі значення беруться з блоку `@theme` у `src/app/globals.css`. Тут вони лише показані: щоб змінити токен, змінюй `@theme`, і ця сторінка оновиться сама.
+
+## Кольори
+
+<ColorPalette>
+  <ColorItem title="canvas" subtitle="Фон сторінки · bg-canvas" colors={{ canvas: 'var(--color-canvas)' }} />
+  <ColorItem title="surface" subtitle="Картки, поля, шапка · bg-surface" colors={{ surface: 'var(--color-surface)' }} />
+  <ColorItem title="line" subtitle="Декоративні лінії й рамки карток · border-line" colors={{ line: 'var(--color-line)' }} />
+  <ColorItem title="accent" subtitle="Основні дії, контур фокусу · bg-accent" colors={{ accent: 'var(--color-accent)', 'accent-hover': 'var(--color-accent-hover)', 'on-accent': 'var(--color-on-accent)' }} />
+  <ColorItem title="ink" subtitle="Основний текст · text-ink" colors={{ ink: 'var(--color-ink)' }} />
+  <ColorItem title="ink-muted" subtitle="Другорядний текст, межі полів і кнопок без заливки · text-ink-muted" colors={{ 'ink-muted': 'var(--color-ink-muted)' }} />
+  <ColorItem title="danger" subtitle="Текст помилки, межа поля з помилкою · text-danger, border-danger" colors={{ danger: 'var(--color-danger)' }} />
+</ColorPalette>
+
+## Шрифт і шкала тексту
+
+Шрифт Roboto (`font-sans`), латиниця й кирилиця.
+
+<Typeset
+  fontFamily="var(--font-sans)"
+  fontSizes={['var(--text-caption)', 'var(--text-body)', 'var(--text-lead)', 'var(--text-heading)', 'var(--text-display)']}
+  sampleText="Зрозумілі сайти для малого бізнесу"
+/>
+
+Стилі тексту разом із висотою рядка, трекінгом і жирністю:
+
+<div className="sb-unstyled font-sans bg-canvas text-ink p-6 flex flex-col gap-4">
+  <p className="text-caption">text-caption · Обговорити проєкт</p>
+  <p className="text-body">text-body · Від першої розмови до готового макета у Figma</p>
+  <p className="text-lead text-ink-muted">text-lead · Допомагаю власникам бізнесу, майстрам і студіям</p>
+  <p className="text-heading">text-heading · Вибрані роботи</p>
+  <p className="text-display">text-display · Допоможу зробити простий сайт</p>
+</div>
+
+## Радіуси
+
+Кути в системі прямі.
+
+<div className="sb-unstyled font-sans bg-canvas text-ink p-6 flex gap-6">
+  <div className="rounded-control border border-ink-muted bg-surface p-4 text-body">rounded-control · кнопки, поля</div>
+  <div className="rounded-card border border-line bg-surface p-8 text-body">rounded-card · картки</div>
+</div>
+
+## Пропорції картинок
+
+<div className="sb-unstyled font-sans bg-canvas text-ink p-6 grid grid-cols-3 gap-6 items-start">
+  <div className="flex flex-col gap-2">
+    <div className="aspect-cover bg-surface border border-line" />
+    <p className="text-caption">aspect-cover · обкладинка роботи</p>
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="aspect-portrait bg-surface border border-line" />
+    <p className="text-caption">aspect-portrait · портрет</p>
+  </div>
+  <div className="flex flex-col gap-2">
+    <div className="aspect-collage bg-surface border border-line" />
+    <p className="text-caption">aspect-collage · колаж</p>
+  </div>
+</div>
+
+## Відступи
+
+Дозволені тільки ці кроки. Число в класі, наприклад `p-4` чи `gap-6`, — це крок, а не пікселі.
+
+<div className="sb-unstyled font-sans bg-canvas text-ink p-6 flex items-end gap-8">
+  <div className="flex flex-col items-center gap-2"><div className="w-2 h-2 bg-accent" /><p className="text-caption">2</p></div>
+  <div className="flex flex-col items-center gap-2"><div className="w-3 h-3 bg-accent" /><p className="text-caption">3</p></div>
+  <div className="flex flex-col items-center gap-2"><div className="w-4 h-4 bg-accent" /><p className="text-caption">4</p></div>
+  <div className="flex flex-col items-center gap-2"><div className="w-6 h-6 bg-accent" /><p className="text-caption">6</p></div>
+  <div className="flex flex-col items-center gap-2"><div className="w-8 h-8 bg-accent" /><p className="text-caption">8</p></div>
+</div>

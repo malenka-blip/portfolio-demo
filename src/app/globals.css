@@ -1,6 +1,71 @@
 @import "tailwindcss";
 
 /*
-  Дизайн-токени (кольори, типографіка, відступи) додамо тут
-  через @theme, коли зберемо дизайн-систему.
+  Дизайн-токени. Це єдине джерело значень для сайту й Storybook.
+  Звідки значення: docs/Токени — чернетка.md.
+  Стандартні палітра, шрифти, розміри тексту, радіуси й пропорції Tailwind
+  скинуті (initial): класи на кшталт bg-white, text-sm, rounded-lg не працюють.
 */
+@theme {
+  /* Кольори */
+  --color-*: initial;
+  --color-canvas: #fbf0eb; /* фон сторінки */
+  --color-surface: #e3d6d1; /* картки, поля, шапка */
+  --color-line: #cdbcb4; /* декоративні лінії й рамки карток */
+  --color-accent: #b5561a; /* основні дії, контур фокусу */
+  --color-accent-hover: #9c4a16; /* accent під курсором */
+  --color-on-accent: #ffffff; /* текст на accent */
+  --color-ink: #1d1b20; /* основний текст */
+  --color-ink-muted: #494649; /* другорядний текст, межі полів і кнопок без заливки */
+  --color-danger: #a8193a; /* текст помилки, межа поля з помилкою */
+
+  /* Шрифти */
+  --font-*: initial;
+  --font-sans: var(--font-roboto), system-ui, sans-serif;
+
+  /* Розміри тексту: розмір, висота рядка, трекінг, жирність */
+  --text-*: initial;
+  --text-caption: 14px;
+  --text-caption--line-height: 20px;
+  --text-caption--letter-spacing: 0.15px;
+  --text-caption--font-weight: 600;
+
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--letter-spacing: 0.15px;
+  --text-body--font-weight: 500;
+
+  --text-lead: 24px;
+  --text-lead--line-height: 32px;
+  --text-lead--font-weight: 400;
+
+  --text-heading: 32px;
+  --text-heading--line-height: 40px;
+  --text-heading--font-weight: 500;
+
+  --text-display: 52px;
+  --text-display--line-height: 68px;
+  --text-display--font-weight: 500;
+
+  /* Радіуси: кути прямі */
+  --radius-*: initial;
+  --radius-control: 0px; /* кнопки, поля */
+  --radius-card: 0px; /* картки */
+
+  /* Пропорції картинок (ширина / висота) */
+  --aspect-*: initial;
+  --aspect-cover: 4 / 3; /* обкладинка роботи в картці */
+  --aspect-portrait: 3 / 2; /* портрет на першому екрані */
+  --aspect-collage: 3 / 4; /* колаж на першому екрані */
+
+  /* Відступи: крок 4px. Дозволені лише 2, 3, 4, 6, 8 (8, 12, 16, 24, 32 px) */
+  --spacing: 4px;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}
