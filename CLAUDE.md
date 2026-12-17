@@ -32,7 +32,9 @@
 
 ## Компоненти
 
-Заповнимо далі.
+Кожен компонент лежить у `src/components/<Назва>/` разом з історією `<Назва>.stories.tsx` (одна історія з Controls і docs).
+
+- **Button** (`src/components/Button/Button.tsx`, Storybook: Components/Button). Варіанти `primary` (accent, текст on-accent) і `secondary` (без заливки, межа ink-muted); розміри `md` і `lg`; `disabled` через `aria-disabled` з поясненням `disabledReason` під кнопкою (`aria-describedby`); фокус — контур ink. Це `<button>` без `href`: для переходів потрібне окреме посилання.
 
 ## Правила
 
